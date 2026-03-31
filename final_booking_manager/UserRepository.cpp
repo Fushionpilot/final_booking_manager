@@ -7,15 +7,22 @@ UserRepository::UserRepository(Database& db) : db(db) {}
 
 
 bool UserRepository::registerUser(const std::string& username, const std::string& password, const std::string& email) {
-    std::string sql = "INSERT INTO users (username, password, email) VALUES ('" + username + "', '" + password + "', '" + email + "');";
+    int count = 0;
+    std::string checkSql = "SELECT COUNT(*) FROM users WHERE username = '" + username + "';";
+
+    db.query(checkSql, [](void* data, int, char** argv, char**) {
+        if (argv && argv[0]) *(int*)data = std::stoi(argv[0]);
+        return 0;
+        }, &count);
+
+    if (count > 0)
+    {
+        return false;
+    }
+
+    std::string sql = "INSERT INTO users (username, password, email) VALUES ('" +username + "', '" + password + "', '" + email + "');";
     db.execute(sql);
     return true;
-}
-
-static int callback(void* data, int argc, char** argv, char** colName) {
-    bool* found = (bool*)data;
-    *found = true;
-    return 0;
 }
 
 bool UserRepository::loginUser(const std::string& username, const std::string& password) {

@@ -61,21 +61,17 @@ int main() {
             std::string user = req.get_param_value("username");
             std::string pass = req.get_param_value("password");
             std::string confirm = req.get_param_value("confirm_password");
+            std::string email = req.get_param_value("email");
 
             if (user.empty() || pass.empty()) {
-                res.set_content(HtmlUtils::alert("Помилка", "Заповніть усі поля!", "warning", "/"), "text/html; charset=utf-8");
+                res.set_content(HtmlUtils::alert("Помилка", "Заповніть логін та пароль!", "warning", "/"), "text/html; charset=utf-8");
+                return;
             }
-            else if (pass != confirm) {
-                res.set_content(HtmlUtils::alert("Помилка", "Паролі не збігаються!", "error", "/"), "text/html; charset=utf-8");
+            if (repo.registerUser(user, pass, email)) {
+                res.set_content(HtmlUtils::alert("Успіх", "Аккаунт створено! Тепер увійдіть.", "success", "/"), "text/html; charset=utf-8");
             }
             else {
-                // Викликаємо метод репозиторію для створення користувача
-                if (repo.registerUser(user, pass)) {
-                    res.set_content(HtmlUtils::alert("Успіх", "Аккаунт створено! Увійдіть.", "success", "/"), "text/html; charset=utf-8");
-                }
-                else {
-                    res.set_content(HtmlUtils::alert("Помилка", "Користувач вже існує!", "error", "/"), "text/html; charset=utf-8");
-                }
+                res.set_content(HtmlUtils::alert("Помилка", "Користувач з таким логіном вже існує!", "error", "/"), "text/html; charset=utf-8");
             }
             });
 
