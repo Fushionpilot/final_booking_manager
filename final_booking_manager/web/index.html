@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking System | Premium Access</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="background-decor"></div>
+
+    <div class="main-card" id="main-card">
+        <div class="form-box login">
+            <form action="/login" method="POST">
+                <h2>Вітаємо!</h2>
+                <p>Увійдіть, щоб забронювати свій відпочинок</p>
+                
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" name="username" placeholder="Логін" required>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" name="password" placeholder="Пароль" required>
+                </div>
+
+                <button type="submit" class="btn">Увійти</button>
+                
+                <div class="switch-link">
+                    Немає акаунту? <a href="javascript:void(0)" id="to-register">Створити зараз</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="form-box register">
+            <form action="/register" method="POST">
+                <h2>Реєстрація</h2>
+                <p>Приєднуйтесь до нашої системи</p>
+                
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" name="username" placeholder="Логін" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" name="email" placeholder="Ваш Email" required>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" name="password" placeholder="Пароль" required>
+                </div>
+
+                <button type="submit" class="btn register-btn">Зареєструватися</button>
+                
+                <div class="switch-link">
+                    Вже є акаунт? <a href="javascript:void(0)" id="to-login">Увійти</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script> 
+</body>
+</html>

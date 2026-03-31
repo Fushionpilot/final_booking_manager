@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель керування | Booking System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styleDashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+</head>
+<body>
+    <div class="background-decor"></div>
+
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-hotel"></i> Booking
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/dashboard" class="nav-link"><i class="fa-solid fa-house"></i> Головна</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/my-bookings" class="nav-link"><i class="fa-solid fa-calendar-check"></i> Мої бронювання</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link"><i class="fa-solid fa-bell"></i> Сповіщення</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link"><i class="fa-solid fa-gear"></i> Налаштування</a>
+                </li>
+            </ul>
+            <a href="/" class="nav-link" style="margin-top: auto; color: #ff6b6b;">
+                <i class="fa-solid fa-right-from-bracket"></i> Вихід
+            </a>
+        </aside>
+
+        <main class="main-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Доступно номерів</h4>
+                    <div class="value">{{TOTAL_RES}}</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Ваші бронювання</h4>
+                    <div class="value">{{MY_BOOKINGS}}</div>
+                </div>
+            </div>
+
+            <h2 style="color: white; margin-bottom: 20px;">Доступні ресурси</h2>
+            <div class="resource-grid" id="resource-list">
+                {{RESOURCE_LIST}}
+            </div>
+        </main>
+    </div>
+</body>
+</html>

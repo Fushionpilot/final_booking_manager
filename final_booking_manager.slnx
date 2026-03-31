@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="final_booking_manager/final_booking_manager.vcxproj" Id="8cda7ecb-c5d0-4ede-bd7d-d5b9ccd30d05" />
+</Solution>
